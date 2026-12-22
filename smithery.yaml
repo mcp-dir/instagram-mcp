@@ -1,0 +1,40 @@
+# Smithery configuration for Instagram
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_instagram
+
+name: instagram-mcp
+displayName: "Instagram"
+description: >
+  Conecte a sua conta do Instagram ao Claude, Cursor ou ao seu agente. Pela API oficial: publica foto, vídeo, carrossel, Reels e Stories, lê e responde comentários, conversa no direct e puxa insights de perfil e de mídia. Com o plano Avançado, a mesma conta também curte posts, segue e deixa de seguir, lista e assiste stories, e inicia uma conversa no direct. Conecta em 2 cliques (conta Business ou Criador) ou com usuário e senha, com suporte a 2FA.
+
+version: 0.1.2
+license: MIT
+homepage: https://github.com/mcp-dir/instagram-mcp
+repository: https://github.com/mcp-dir/instagram-mcp
+
+tags:
+  - instagram
+  - social-media
+  - content
+  - marketing
+  - publishing
+  - reels
+  - stories
+  - direct-messages
+  - insights
+  - analytics
+  - brazil
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_instagram
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_instagram/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
